@@ -1,0 +1,21 @@
+# Contexto local para Codex (no versionar en el repo de producción)
+/codex-context/
+
+# Datos reales y privados
+/private/
+
+# Variables de entorno y secretos
+.env
+.env.*
+!.env.example
+
+# Vercel local
+.vercel/
+
+# Dependencias y compilados futuros
+node_modules/
+dist/
+
+# Archivos temporales comunes
+*.tmp
+*.log
