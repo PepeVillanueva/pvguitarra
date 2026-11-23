@@ -1,4 +1,4 @@
-:root {
+﻿:root {
   --color-text: #222;
   --color-dark: #111;
   --color-muted: #555;
@@ -38,7 +38,6 @@ main {
 .intro,
 .metodo,
 .horario,
-.franjas,
 .contacto,
 .sobre-mi,
 .ubicacion {
@@ -49,8 +48,10 @@ main {
 
 /* HERO */
 .hero {
+  --hero-fondo: #1a1511;
+
   position: relative;
-  background: url("img/foto-guitarra.jpg") center 30% / cover no-repeat;
+  background: var(--hero-fondo) url("img/pvguitarra-portada.webp") center top / cover no-repeat;
   color: white;
   padding: var(--space-hero) var(--space-md);
 }
@@ -61,16 +62,17 @@ main {
   inset: 0;
   background: linear-gradient(
     to right,
-    rgba(0,0,0,0.85) 0%,
-    rgba(0,0,0,0.7) 50%,
-    rgba(0,0,0,0.2) 100%
+    rgb(0 0 0 / 0.78) 0%,
+    rgb(0 0 0 / 0.66) 38%,
+    rgb(0 0 0 / 0.38) 50%,
+    transparent 65%
   );
 }
 
 .hero-content {
   position: relative;
   z-index: 1;
-  max-width: 38rem;
+  max-width: min(38rem, 48vw);
 }
 
 .logo-hero {
@@ -89,14 +91,13 @@ main {
 .subtitle {
   font-size: 0.9rem;
   opacity: 0.85;
-  margin: 0 0 var(--space-md);
+  margin: 0 0 var(--space-lg);
 }
 
 .hero-text {
   font-size: clamp(1rem, 2vw, 1.15rem);
-  margin: 0 0 var(--space-lg);
+  margin: 0 0 var(--space-xs);
   line-height: 1.5;
-  white-space: pre-line;
 }
 
 .hero-note {
@@ -109,7 +110,7 @@ main {
 .btn-wa {
   display: inline-block;
   background: var(--color-whatsapp);
-  color: white;
+  color: var(--color-dark);
   padding: 0.85rem 1.35rem;
   border-radius: 0.5rem;
   text-decoration: none;
@@ -118,8 +119,21 @@ main {
   text-align: center;
 }
 
-.btn-wa:hover {
-  opacity: 0.9;
+.btn-wa:hover,
+.btn-wa:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.btn-wa:active {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+}
+
+.btn-wa:focus-visible {
+  outline: 2px solid var(--color-dark);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 5px white;
 }
 
 /* TITULARES */
@@ -175,6 +189,39 @@ p {
   margin-bottom: 0;
 }
 
+/* INCORPORACIÓN */
+.incorporacion {
+  max-width: 40rem;
+  margin: var(--space-xl) auto;
+  padding: clamp(1rem, 2.5vw, 1.5rem) clamp(1rem, 4vw, 1.75rem);
+  border-radius: 0.5rem;
+  background: #f4e7d7;
+  color: #332319;
+  text-align: center;
+}
+
+.incorporacion h2 {
+  max-width: 36rem;
+  margin: 0 auto var(--space-xs);
+  font-size: clamp(1.25rem, 3vw, 1.5rem);
+  text-wrap: balance;
+}
+
+.incorporacion h2 br {
+  display: none;
+}
+
+@media (min-width: 640px) {
+  .incorporacion h2 br {
+    display: revert;
+  }
+}
+
+.incorporacion p {
+  margin: 0;
+  color: #604737;
+}
+
 /* PRECIOS */
 .precios {
   background: var(--color-dark);
@@ -206,7 +253,7 @@ p {
 .badge {
   display: inline-block;
   background: var(--color-whatsapp);
-  color: white;
+  color: var(--color-dark);
   padding: 0.25rem 0.65rem;
   font-size: 0.75rem;
   border-radius: 0.4rem;
@@ -219,11 +266,6 @@ p {
   font-weight: bold;
 }
 
-.precios-note {
-  margin-top: var(--space-md);
-  opacity: 0.85;
-}
-
 .precios-btn {
   margin-top: var(--space-lg);
 }
@@ -233,11 +275,12 @@ p {
   text-align: center;
 }
 
-/* FRANJAS HORARIAS */
-.franjas {
-  text-align: center;
+.horario > p {
+  max-width: 42rem;
+  margin-inline: auto;
 }
 
+/* FRANJAS HORARIAS */
 .tabla-horarios {
   max-width: 31.25rem;
   margin: var(--space-lg) auto;
@@ -326,15 +369,34 @@ footer a {
   text-underline-offset: 0.2rem;
 }
 
+/* PORTADA EN PANTALLAS ESTRECHAS */
+@media (max-width: 760px) {
+  .hero {
+    --hero-ancho-foto: min(175vw, 1000px);
+
+    background-size: var(--hero-ancho-foto) auto;
+    background-position: right top;
+    padding-top: calc(var(--hero-ancho-foto) * 0.36);
+  }
+
+  .hero::before {
+    background: linear-gradient(
+      to bottom,
+      transparent calc(var(--hero-ancho-foto) * 0.27),
+      var(--hero-fondo) calc(var(--hero-ancho-foto) * 0.41)
+    );
+  }
+
+  .hero-content {
+    max-width: 38rem;
+  }
+}
+
 /* AJUSTES MÓVIL */
 @media (max-width: 600px) {
   :root {
     --space-section: 2rem;
     --space-hero: 2.75rem;
-  }
-
-  .hero::before {
-    background: rgba(0,0,0,0.72);
   }
 
   .hero h1 {
