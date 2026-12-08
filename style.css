@@ -76,7 +76,8 @@ main {
 }
 
 .logo-hero {
-  width: clamp(4.5rem, 10vw, 7rem);
+  width: clamp(18rem, 32vw, 24rem);
+  max-width: 100%;
   height: auto;
   margin-bottom: var(--space-md);
   display: block;
@@ -88,15 +89,9 @@ main {
   margin: 0 0 var(--space-sm);
 }
 
-.subtitle {
-  font-size: 0.9rem;
-  opacity: 0.85;
-  margin: 0 0 var(--space-lg);
-}
-
 .hero-text {
   font-size: clamp(1rem, 2vw, 1.15rem);
-  margin: 0 0 var(--space-xs);
+  margin: 0 0 var(--space-lg);
   line-height: 1.5;
 }
 
@@ -350,7 +345,8 @@ footer {
 }
 
 .logo-footer {
-  width: 4.375rem;
+  width: 17rem;
+  max-width: 100%;
   height: auto;
   margin: 0 auto var(--space-sm);
   display: block;
@@ -389,6 +385,10 @@ footer a {
 
   .hero-content {
     max-width: 38rem;
+  }
+
+  .logo-hero {
+    width: min(100%, 22rem);
   }
 }
 
